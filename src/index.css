@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'EB Garamond', serif;
+  
+  --color-bg: #F8F7F4;
+  --color-ink: #1A1A1A;
+  --color-line: #E5E5E1;
+  --color-accent: #D1D1CD;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased selection:bg-ink selection:text-bg;
+  }
+}
+
+@layer components {
+  .data-row {
+    @apply flex items-center p-4 border-b border-line transition-colors cursor-pointer hover:bg-ink hover:text-bg;
+  }
+  
+  .col-header {
+    @apply font-serif italic text-[11px] opacity-50 uppercase tracking-widest;
+  }
+  
+  .data-value {
+    @apply font-mono tracking-tighter;
+  }
+
+  .input-field {
+    @apply bg-white/50 border border-line p-2 font-mono text-sm focus:outline-none focus:border-ink focus:bg-white transition-all placeholder:opacity-30;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-bg px-6 py-2 font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-ink/90 transition-all disabled:opacity-30 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply border border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.15em] hover:bg-bg transition-all disabled:opacity-30 bg-white/20;
+  }
+
+  .focus-mode-active .sidebar-container {
+    @apply -translate-x-full opacity-0 pointer-events-none;
+  }
+
+  .focus-mode-active .preview-container {
+    @apply translate-x-full opacity-0 pointer-events-none;
+  }
+
+  .focus-mode-active .main-content {
+    @apply max-w-4xl mx-auto;
+  }
+}
